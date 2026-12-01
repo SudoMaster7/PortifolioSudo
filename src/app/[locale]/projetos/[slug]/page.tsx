@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { findProject, getDict, isLocale, locales, nextProject } from "@/content";
 import { Tag } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 import { pub } from "@/lib/utils";
+import { coverOf } from "@/lib/covers";
+import { brandByline } from "@/content/site";
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -22,7 +25,7 @@ export async function generateMetadata({
   if (!project) return {};
 
   return {
-    title: `${project.title} — Leonardo Brito`,
+    title: `${project.title} — ${brandByline}`,
     description: project.summary,
     alternates: { canonical: `/${locale}/projetos/${slug}` },
     openGraph: { title: project.title, description: project.summary, type: "article" },
@@ -44,10 +47,11 @@ export default async function CasePage({
   const next = nextProject(locale, slug);
   const status = pub(project.status);
   const client = pub(project.client);
+  const cover = coverOf(project);
 
   return (
     <article className="container-x py-16 sm:py-24">
-      <Link href={`/${locale}#projects`} className="mono text-xs text-muted hover:text-gold">
+      <Link href={`/${locale}#projects`} className="mono text-xs text-muted hover:text-accent">
         ← {t.case.back}
       </Link>
 
@@ -65,7 +69,7 @@ export default async function CasePage({
           {status ? (
             <div>
               <dt className="mono text-[10px] tracking-wider text-muted uppercase">{t.case.status}</dt>
-              <dd className="mono mt-1.5 text-sm text-gold">{status}</dd>
+              <dd className="mono mt-1.5 text-sm text-accent">{status}</dd>
             </div>
           ) : null}
           {client ? (
@@ -80,6 +84,21 @@ export default async function CasePage({
         </dl>
       </Reveal>
 
+      {cover ? (
+        <Reveal delay={130}>
+          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-xl border border-line">
+            <Image
+              src={cover}
+              alt={project.title}
+              fill
+              priority
+              sizes="(min-width: 1152px) 1152px, 100vw"
+              className="object-cover"
+            />
+          </div>
+        </Reveal>
+      ) : null}
+
       <Reveal delay={160}>
         <div className="mt-6 flex flex-wrap gap-1.5">
           {project.stack.map((s) => (
@@ -92,7 +111,7 @@ export default async function CasePage({
         {project.sections.map((section, i) => (
           <Reveal key={section.title} delay={i * 60}>
             <section>
-              <h2 className="mono text-xs tracking-[0.18em] text-gold uppercase">{section.title}</h2>
+              <h2 className="mono text-xs tracking-[0.18em] text-accent uppercase">{section.title}</h2>
               <div className="mt-4 space-y-4">
                 {section.body.map((paragraph, k) => (
                   <p key={k} className="leading-relaxed text-muted">
@@ -113,7 +132,7 @@ export default async function CasePage({
               href={l.href}
               target="_blank"
               rel="noreferrer"
-              className="mono rounded-md border border-line px-4 py-2 text-xs transition-colors hover:border-gold hover:text-gold"
+              className="mono rounded-md border border-line px-4 py-2 text-xs transition-colors hover:border-accent hover:text-accent"
             >
               {l.label} →
             </a>
@@ -124,13 +143,13 @@ export default async function CasePage({
       <div className="hairline my-14" />
 
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <Link href={`/${locale}#contact`} className="mono text-xs text-muted hover:text-gold">
+        <Link href={`/${locale}#contact`} className="mono text-xs text-muted hover:text-accent">
           {t.nav.contact}
         </Link>
         {next ? (
           <Link
             href={`/${locale}/projetos/${next.slug}`}
-            className="mono text-xs text-gold hover:underline"
+            className="mono text-xs text-accent hover:underline"
           >
             {t.case.next}: {next.title} →
           </Link>

@@ -7,6 +7,12 @@
 
 export type Locale = "pt" | "en";
 
+/** Domínio final. NEXT_PUBLIC_SITE_URL (Vercel) tem prioridade. */
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://portifolio.deusudo.com";
+
+/** Assinatura usada nas imagens OG e no rodapé. */
+export const brandByline = "Leonardo Brito · SUDO";
+
 export type CaseSection = { title: string; body: string[] };
 
 export type Project = {
@@ -19,6 +25,12 @@ export type Project = {
   stack: string[];
   featured: boolean;
   confidential?: boolean;
+  /**
+   * Capa opcional: caminho público, ex. "/projetos/<slug>.webp" (arquivo em
+   * public/projetos/). Se o arquivo não existir, o card fica só com texto.
+   * Nunca use print com dado real de paciente ou cliente.
+   */
+  cover?: string;
   links?: { label: string; href: string }[];
   sections: CaseSection[];
 };
@@ -30,8 +42,18 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/leonardo-brito-133645262/",
   github: "https://github.com/SudoMaster7",
   location: "Duque de Caxias, RJ — Brasil",
-  sudo: "https://usesudo.com.br",
+  sudo: "https://deusudo.com",
 };
+
+/** Faixa "Clientes e parceiros" da home (texto, sem logo por enquanto). */
+export const clientsAndPartners = [
+  "Espaço Granjear",
+  "Na Flor da Pele",
+  "Carlito Botecaria",
+  "LG Soluções",
+  "Chama Marketing",
+  "CURAIV (Chicago)",
+];
 
 export const stackGroups = [
   {

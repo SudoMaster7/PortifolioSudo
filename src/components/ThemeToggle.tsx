@@ -14,12 +14,12 @@ function subscribe(cb: () => void) {
 
 /** Fonte de verdade: a classe aplicada no <html> pelo script anti-flash. */
 function getTheme(): Theme {
-  return document.documentElement.classList.contains("light") ? "light" : "dark";
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
-/** No servidor não há DOM: assume o padrão escuro e corrige na hidratação. */
+/** No servidor não há DOM: assume o padrão claro e corrige na hidratação. */
 function getServerTheme(): Theme {
-  return "dark";
+  return "light";
 }
 
 function setTheme(next: Theme) {
@@ -44,7 +44,7 @@ export default function ThemeToggle({ label }: { label: string }) {
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       aria-label={label}
       title={label}
-      className="flex h-7 w-7 items-center justify-center rounded-md border border-line text-muted transition-colors hover:border-gold hover:text-gold"
+      className="flex h-7 w-7 items-center justify-center rounded-md border border-line text-muted transition-colors hover:border-accent hover:text-accent"
     >
       <span aria-hidden className="mono text-[11px] leading-none">
         {theme === "dark" ? "☾" : "☀"}

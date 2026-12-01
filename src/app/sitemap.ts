@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/content/site";
 import { getDict, locales } from "@/content";
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://leonardobrito.dev";
+const BASE = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];

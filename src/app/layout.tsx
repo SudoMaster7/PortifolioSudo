@@ -1,18 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Figtree, JetBrains_Mono } from "next/font/google";
 import ThemeScript from "@/components/ThemeScript";
+import { pt } from "@/content/pt";
+import { SITE_URL } from "@/content/site";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+// Mesmas fontes do deusudo.com: Bricolage Grotesque nos títulos, Figtree no texto.
+// JetBrains Mono fica para a pegada de terminal (leo@sudo:~$), marca do portfólio.
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-cormorant",
+  axes: ["opsz"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
-const inter = Inter({
+const figtree = Figtree({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-figtree",
   display: "swap",
 });
 
@@ -24,17 +28,16 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://leonardobrito.dev"),
-  title: "Leonardo Brito — Desenvolvedor Full-Stack e Automação com IA",
-  description:
-    "Desenvolvedor full-stack no Rio de Janeiro. Sistemas web, apps e agentes de IA para WhatsApp com React, Next.js, Python e n8n.",
+  metadataBase: new URL(SITE_URL),
+  title: pt.meta.title,
+  description: pt.meta.description,
   manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0e0f12" },
-    { media: "(prefers-color-scheme: light)", color: "#faf8f4" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f6fd" },
+    { media: "(prefers-color-scheme: dark)", color: "#070d24" },
   ],
 };
 
@@ -43,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${cormorant.variable} ${inter.variable} ${jetbrains.variable}`}
+      className={`${bricolage.variable} ${figtree.variable} ${jetbrains.variable}`}
     >
       <head>
         <ThemeScript />
