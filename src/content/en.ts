@@ -125,7 +125,7 @@ export const experienceEn = [
 
 export const educationEn = [
   { course: "B.Sc. in Computer Science", org: "Universidade Veiga de Almeida", period: "Expected: 2027" },
-  { course: "Business Management", org: "UNIASSELVI", period: "In progress" },
+  { course: "Business Management", org: "UNIASSELVI", period: "Completed 2025" },
   { course: "Technical Degree in IT", org: "SESI", period: "Completed 2025" },
 ];
 
