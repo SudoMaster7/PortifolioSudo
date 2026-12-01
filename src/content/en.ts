@@ -31,7 +31,7 @@ export const en = {
     title: "About",
     paragraphs: [
       "I'm a full-stack developer and the founder of SUDO (deusudo.com). Through SUDO I deliver to small and mid-sized businesses a WhatsApp AI assistant, management systems, landing pages, paid media and all of the business's data in one place: less repetitive work, more profit and control.",
-      "This portfolio is the technical side of that work — what I've built and how. I work end to end: requirements gathering with the client, data modeling, deployment and performance reporting.",
+      "This portfolio is the technical side of that work and what I've built and how. I work end to end: requirements gathering with the client, data modeling, deployment and performance reporting.",
       "I come from infrastructure: help desk, Linux servers, pfSense and structured cabling. That's why I understand a system from the cable up to the interface. I'm finishing my Computer Science degree (expected 2027) and studying Business Management, because good technology is the kind that produces business results.",
     ],
     facts: [

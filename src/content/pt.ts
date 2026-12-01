@@ -31,7 +31,7 @@ export const pt = {
     title: "Sobre",
     paragraphs: [
       "Sou desenvolvedor full-stack e fundador da SUDO (deusudo.com). Na SUDO, entrego para pequenos e médios negócios atendente de IA no WhatsApp, sistemas de gestão, landing pages, tráfego pago e os dados do negócio num lugar só: menos tarefa repetitiva, mais lucro e controle.",
-      "Este portfólio é o lado técnico desse trabalho — o que eu já construí e como. Cuido de ponta a ponta: do levantamento de requisitos com o cliente à modelagem de dados, ao deploy e aos relatórios de resultado.",
+      "Este portfólio é o lado técnico desse trabalho com o que eu já construí e como. Cuido de ponta a ponta: do levantamento de requisitos com o cliente à modelagem de dados, ao deploy e aos relatórios de resultado.",
       "Venho da infraestrutura: help desk, servidores Linux, pfSense e cabeamento estruturado. Por isso entendo o sistema desde o cabo até a interface. Estou concluindo Ciência da Computação (previsão 2027) e cursando Gestão Comercial, porque tecnologia boa é a que dá resultado para o negócio.",
     ],
     facts: [
