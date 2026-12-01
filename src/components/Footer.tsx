@@ -2,7 +2,17 @@ import Link from "next/link";
 import { contact } from "@/content/site";
 import type { Locale } from "@/content";
 
-export default function Footer({ locale, rights, built }: { locale: Locale; rights: string; built: string }) {
+export default function Footer({
+  locale,
+  rights,
+  built,
+  sudo,
+}: {
+  locale: Locale;
+  rights: string;
+  built: string;
+  sudo: string;
+}) {
   const year = new Date().getFullYear();
 
   return (
@@ -15,14 +25,22 @@ export default function Footer({ locale, rights, built }: { locale: Locale; righ
           <p className="mono mt-1 text-[11px] text-muted/70">{built}</p>
         </div>
 
-        <div className="flex items-center gap-4">
-          <a href={contact.github} target="_blank" rel="noreferrer" className="mono text-xs text-muted hover:text-gold">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <a
+            href={contact.sudo}
+            target="_blank"
+            rel="noreferrer"
+            className="mono text-xs text-accent hover:underline"
+          >
+            {sudo}
+          </a>
+          <a href={contact.github} target="_blank" rel="noreferrer" className="mono text-xs text-muted hover:text-accent">
             GitHub
           </a>
-          <a href={contact.linkedin} target="_blank" rel="noreferrer" className="mono text-xs text-muted hover:text-gold">
+          <a href={contact.linkedin} target="_blank" rel="noreferrer" className="mono text-xs text-muted hover:text-accent">
             LinkedIn
           </a>
-          <Link href={`/${locale}`} className="mono text-xs text-muted hover:text-gold">
+          <Link href={`/${locale}`} className="mono text-xs text-muted hover:text-accent">
             {locale === "pt" ? "Início" : "Top"}
           </Link>
         </div>

@@ -32,7 +32,7 @@ export default function TerminalPrompt({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <p className="mono min-h-[1.2em] text-xs text-gold sm:text-sm" aria-label={text}>
+    <p className="mono min-h-[1.2em] text-xs text-accent sm:text-sm" aria-label={text}>
       <span aria-hidden>{shown}</span>
       <span
         aria-hidden
@@ -45,6 +45,6 @@ export default function TerminalPrompt({ text }: { text: string }) {
 }
 
 function cursorClass(done: boolean) {
-  const base = "ml-0.5 inline-block w-2 bg-gold text-transparent";
+  const base = "ml-0.5 inline-block w-2 bg-accent text-transparent";
   return done ? `${base} animate-pulse` : base;
 }

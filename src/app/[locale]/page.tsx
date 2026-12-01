@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getDict, isLocale } from "@/content";
-import { contact, stackGroups, certifications } from "@/content/site";
+import { contact, stackGroups, certifications, clientsAndPartners } from "@/content/site";
 import { Section, SectionTitle, Tag } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 import TerminalPrompt from "@/components/TerminalPrompt";
@@ -19,7 +19,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       {/* HERO */}
-      <section className="gold-glow relative overflow-hidden">
+      <section className="accent-glow relative overflow-hidden">
         <div className="container-x flex min-h-[78vh] flex-col justify-center py-20">
           <Reveal>
             <TerminalPrompt text={t.hero.prompt} />
@@ -43,23 +43,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="mono rounded-md bg-gold px-5 py-2.5 text-xs font-medium text-bg transition-opacity hover:opacity-90"
+                className="mono rounded-md bg-accent px-5 py-2.5 text-xs font-medium text-on-accent transition-opacity hover:opacity-90"
               >
                 {t.hero.ctaProjects}
               </a>
               <a
-                href="/curriculo.pdf"
-                className="mono rounded-md border border-line px-5 py-2.5 text-xs text-ink transition-colors hover:border-gold hover:text-gold"
-              >
-                {t.hero.ctaResume}
-              </a>
-              <a
-                href={contact.whatsapp}
+                href={contact.sudo}
                 target="_blank"
                 rel="noreferrer"
-                className="mono rounded-md border border-line px-5 py-2.5 text-xs text-ink transition-colors hover:border-gold hover:text-gold"
+                className="mono rounded-md border border-accent/50 px-5 py-2.5 text-xs text-accent transition-colors hover:border-accent hover:bg-accent hover:text-on-accent"
               >
-                {t.hero.ctaContact}
+                {t.hero.ctaSudo} →
+              </a>
+              <a
+                href="/curriculo.pdf"
+                className="mono rounded-md border border-line px-5 py-2.5 text-xs text-ink transition-colors hover:border-accent hover:text-accent"
+              >
+                {t.hero.ctaResume}
               </a>
             </div>
           </Reveal>
@@ -68,6 +68,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <p className="mono mt-12 text-[11px] text-muted/60">{contact.location}</p>
           </Reveal>
         </div>
+      </section>
+
+      {/* CLIENTES E PARCEIROS */}
+      <section aria-labelledby="clients-title" className="container-x">
+        <Reveal>
+          <div className="flex flex-col gap-4 border-y border-line py-6 sm:flex-row sm:items-center sm:gap-10">
+            <p id="clients-title" className="mono shrink-0 text-[11px] tracking-wider text-muted uppercase">
+              {t.clients.title}
+            </p>
+            <ul className="flex flex-wrap gap-x-7 gap-y-2">
+              {clientsAndPartners.map((name) => (
+                <li key={name} className="font-display text-lg font-semibold text-ink">
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       </section>
 
       {/* SOBRE */}
@@ -87,7 +105,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Reveal key={f.label} delay={i * 70}>
                 <div className="rounded-xl border border-line bg-surface p-5">
                   <p className="mono text-[10px] tracking-wider text-muted uppercase">{f.label}</p>
-                  <p className="mt-2 font-display text-2xl text-gold">{f.value}</p>
+                  <p className="mt-2 font-display text-2xl text-accent">{f.value}</p>
                 </div>
               </Reveal>
             ))}
@@ -102,7 +120,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {stackGroups.map((g, i) => (
             <Reveal key={g.area[locale]} delay={i * 60}>
               <div className="h-full rounded-xl border border-line bg-surface p-5">
-                <h3 className="mono mb-4 text-[11px] tracking-wider text-gold uppercase">
+                <h3 className="mono mb-4 text-[11px] tracking-wider text-accent uppercase">
                   {g.area[locale]}
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
@@ -155,14 +173,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <ol className="relative border-l border-line pl-6 sm:pl-8">
           {experience.map((job, i) => (
             <Reveal as="li" key={`${job.company}-${job.period}`} delay={i * 70} className="relative pb-10 last:pb-0">
-              <span className="absolute -left-[31px] top-1.5 h-2.5 w-2.5 rounded-full border border-gold bg-bg sm:-left-[39px]" />
-              <p className="mono text-[11px] text-gold">{job.period}</p>
+              <span className="absolute -left-[31px] top-1.5 h-2.5 w-2.5 rounded-full border border-accent bg-bg sm:-left-[39px]" />
+              <p className="mono text-[11px] text-accent">{job.period}</p>
               <h3 className="mt-2 text-xl leading-snug">{job.role}</h3>
               <p className="mono mt-1 text-xs text-muted">{job.company}</p>
               <ul className="mt-3 space-y-2">
                 {job.bullets.map((b, k) => (
                   <li key={k} className="text-sm leading-relaxed text-muted">
-                    <span className="mr-2 text-gold/60">—</span>
+                    <span className="mr-2 text-accent/60">—</span>
                     {b}
                   </li>
                 ))}
@@ -181,13 +199,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <div className="h-full rounded-xl border border-line bg-surface p-5">
                 <h3 className="text-lg leading-snug">{e.course}</h3>
                 <p className="mt-2 text-sm text-muted">{e.org}</p>
-                <p className="mono mt-3 text-[11px] text-gold">{e.period}</p>
+                <p className="mono mt-3 text-[11px] text-accent">{e.period}</p>
               </div>
             </Reveal>
           ))}
         </div>
 
-        <h3 className="mono mt-14 mb-6 text-[11px] tracking-wider text-gold uppercase">
+        <h3 className="mono mt-14 mb-6 text-[11px] tracking-wider text-accent uppercase">
           {t.education.certsTitle}
         </h3>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -198,7 +216,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <div
                   className={
                     c.weight >= 2
-                      ? "flex h-full flex-col justify-between rounded-lg border border-gold/40 bg-surface p-4"
+                      ? "flex h-full flex-col justify-between rounded-lg border border-accent/40 bg-surface p-4"
                       : "flex h-full flex-col justify-between rounded-lg border border-line bg-surface p-4"
                   }
                 >
@@ -213,7 +231,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       href={verify}
                       target="_blank"
                       rel="noreferrer"
-                      className="mono mt-3 self-start text-[11px] text-gold hover:underline"
+                      className="mono mt-3 self-start text-[11px] text-accent hover:underline"
                     >
                       {t.education.verify} →
                     </a>
@@ -227,9 +245,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* CONTATO */}
       <Section id="contact">
-        <div className="gold-glow rounded-2xl border border-line bg-surface p-8 sm:p-12">
+        <div className="accent-glow rounded-2xl border border-line bg-surface p-8 sm:p-12">
           <Reveal>
-            <p className="mono mb-4 text-xs text-gold">leo@sudo:~$ contact --open</p>
+            <p className="mono mb-4 text-xs text-accent">leo@sudo:~$ contact --open</p>
             <h2 className="text-3xl sm:text-4xl">{t.contact.title}</h2>
             <p className="mt-4 max-w-xl text-muted">{t.contact.lead}</p>
           </Reveal>
@@ -240,13 +258,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 href={contact.whatsapp}
                 target="_blank"
                 rel="noreferrer"
-                className="mono rounded-md bg-gold px-5 py-2.5 text-xs font-medium text-bg transition-opacity hover:opacity-90"
+                className="mono rounded-md bg-accent px-5 py-2.5 text-xs font-medium text-on-accent transition-opacity hover:opacity-90"
               >
                 WhatsApp · {contact.phoneLabel}
               </a>
               <a
                 href={`mailto:${contact.email}`}
-                className="mono rounded-md border border-line px-5 py-2.5 text-xs transition-colors hover:border-gold hover:text-gold"
+                className="mono rounded-md border border-line px-5 py-2.5 text-xs transition-colors hover:border-accent hover:text-accent"
               >
                 {contact.email}
               </a>
@@ -254,7 +272,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 href={contact.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="mono rounded-md border border-line px-5 py-2.5 text-xs transition-colors hover:border-gold hover:text-gold"
+                className="mono rounded-md border border-line px-5 py-2.5 text-xs transition-colors hover:border-accent hover:text-accent"
               >
                 LinkedIn
               </a>
@@ -262,7 +280,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 href={contact.github}
                 target="_blank"
                 rel="noreferrer"
-                className="mono rounded-md border border-line px-5 py-2.5 text-xs transition-colors hover:border-gold hover:text-gold"
+                className="mono rounded-md border border-line px-5 py-2.5 text-xs transition-colors hover:border-accent hover:text-accent"
               >
                 GitHub
               </a>
@@ -277,7 +295,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 href={contact.sudo}
                 target="_blank"
                 rel="noreferrer"
-                className="mono text-gold hover:underline"
+                className="mono text-accent hover:underline"
               >
                 {t.contact.crossCta} →
               </a>

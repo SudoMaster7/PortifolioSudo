@@ -2,35 +2,42 @@
 
 /* ---------------------------------------------------------------
    TEMAS
-   O tema padrão é o escuro (obsidiana). A classe .light no <html>
-   troca os valores base; todos os componentes usam apenas os tokens
-   semânticos (bg, surface, line, ink, muted, gold), nunca cor crua.
+   Tokens alinhados ao deusudo.com (azul #2457F5, papel #F3F6FD,
+   tinta #0A1230). O tema padrão é o CLARO; a classe .dark no <html>
+   troca os valores base. Todos os componentes usam apenas os tokens
+   semânticos (bg, surface, line, ink, muted, accent), nunca cor crua.
+
+   Contraste (WCAG AA, texto normal ≥ 4.5:1):
+   claro  — accent #2457F5 sobre bg 5.2:1 · branco sobre accent 5.6:1
+   escuro — accent #5B86FF sobre bg 5.8:1 · on-accent #070D24 sobre accent 5.8:1
    --------------------------------------------------------------- */
 :root,
-.dark {
-  color-scheme: dark;
-  --bg: #0e0f12;
-  --surface: #16181d;
-  --surface-2: #1c1f26;
-  --line: #262930;
-  --ink: #edeae3;
-  --muted: #9a9ca3;
-  --gold: #c9a14a;
-  --gold-soft: #e0bd70;
-  --glow: 12%;
-}
-
 .light {
   color-scheme: light;
-  --bg: #faf8f4;
+  --bg: #f3f6fd;
   --surface: #ffffff;
-  --surface-2: #f2efe8;
-  --line: #e0dbd0;
-  --ink: #1a1b1f;
-  --muted: #5f6169;
-  --gold: #7d5e18;
-  --gold-soft: #6f520e;
-  --glow: 9%;
+  --surface-2: #eaf0fc;
+  --line: #d3ddf3;
+  --ink: #0a1230;
+  --muted: #4a5578;
+  --accent: #2457f5;
+  --accent-soft: #1a42c4;
+  --on-accent: #ffffff;
+  --glow: 10%;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #070d24;
+  --surface: #0e1736;
+  --surface-2: #142048;
+  --line: #24315e;
+  --ink: #e8edfb;
+  --muted: #a3aecb;
+  --accent: #5b86ff;
+  --accent-soft: #8faaff;
+  --on-accent: #070d24;
+  --glow: 16%;
 }
 
 @theme inline {
@@ -40,11 +47,12 @@
   --color-line: var(--line);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
 
-  --font-display: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-figtree), system-ui, sans-serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
@@ -70,21 +78,21 @@
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--gold) 35%, transparent);
+    background-color: color-mix(in srgb, var(--accent) 35%, transparent);
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 300;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
-  .light h1,
-  .light h2,
-  .light h3 {
-    font-weight: 400;
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
   }
 }
 
@@ -111,10 +119,10 @@
     height: 1px;
   }
 
-  .gold-glow {
+  .accent-glow {
     background: radial-gradient(
       60% 55% at 70% 10%,
-      color-mix(in srgb, var(--gold) var(--glow), transparent),
+      color-mix(in srgb, var(--accent) var(--glow), transparent),
       transparent 70%
     );
   }

@@ -69,7 +69,7 @@ export default function Header({ locale, nav }: { locale: Locale; nav: NavLabels
       onClick={() => setOpen(false)}
       className={cx(
         "mono text-xs tracking-wide transition-colors hover:text-ink",
-        active === id ? "text-gold" : "text-muted",
+        active === id ? "text-accent" : "text-muted",
       )}
     >
       {label}
@@ -85,7 +85,7 @@ export default function Header({ locale, nav }: { locale: Locale; nav: NavLabels
     >
       <div className="container-x flex h-16 items-center justify-between gap-4">
         <Link href={`/${locale}`} className="mono text-sm text-ink">
-          leo<span className="text-gold">@</span>sudo
+          leo<span className="text-accent">@</span>sudo
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex">
@@ -103,7 +103,7 @@ export default function Header({ locale, nav }: { locale: Locale; nav: NavLabels
           <Link
             href={otherHref}
             onClick={() => setOpen(false)}
-            className="mono rounded-md border border-line px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-gold hover:text-gold"
+            className="mono rounded-md border border-line px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-accent hover:text-accent"
             aria-label={locale === "pt" ? "Switch to English" : "Mudar para português"}
           >
             {locale === "pt" ? "EN" : "PT"}
@@ -111,7 +111,7 @@ export default function Header({ locale, nav }: { locale: Locale; nav: NavLabels
 
           <a
             href="/curriculo.pdf"
-            className="mono hidden rounded-md bg-gold px-3 py-1.5 text-[11px] font-medium text-bg transition-opacity hover:opacity-90 sm:inline-block"
+            className="mono hidden rounded-md bg-accent px-3 py-1.5 text-[11px] font-medium text-on-accent transition-opacity hover:opacity-90 sm:inline-block"
           >
             {nav.resume}
           </a>
@@ -137,7 +137,7 @@ export default function Header({ locale, nav }: { locale: Locale; nav: NavLabels
             {link("experience", nav.experience)}
             {link("education", nav.education)}
             {link("contact", nav.contact)}
-            <a href="/curriculo.pdf" className="mono text-xs text-gold">
+            <a href="/curriculo.pdf" className="mono text-xs text-accent">
               {nav.resume}
             </a>
           </nav>

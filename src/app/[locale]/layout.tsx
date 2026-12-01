@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getDict, isLocale, locales } from "@/content";
-import { contact } from "@/content/site";
+import { contact, SITE_URL } from "@/content/site";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -54,9 +54,10 @@ export default async function LocaleLayout({
     alternateName: "Leonardo Brito",
     jobTitle: locale === "pt" ? "Desenvolvedor Full-Stack" : "Full-Stack Developer",
     email: `mailto:${contact.email}`,
-    url: contact.linkedin,
+    url: SITE_URL,
+    worksFor: { "@type": "Organization", name: "SUDO", url: contact.sudo },
     address: { "@type": "PostalAddress", addressLocality: "Duque de Caxias", addressRegion: "RJ", addressCountry: "BR" },
-    sameAs: [contact.github, contact.linkedin],
+    sameAs: [contact.github, contact.linkedin, contact.sudo],
     knowsLanguage: ["pt-BR", "en", "es"],
     knowsAbout: ["React", "Next.js", "TypeScript", "Python", "Django", "n8n", "PostgreSQL", "Docker", "Linux"],
   };
@@ -65,7 +66,7 @@ export default async function LocaleLayout({
     <>
       <Header locale={locale} nav={t.nav} />
       <main className="pt-16">{children}</main>
-      <Footer locale={locale} rights={t.footer.rights} built={t.footer.built} />
+      <Footer locale={locale} rights={t.footer.rights} built={t.footer.built} sudo={t.footer.sudo} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

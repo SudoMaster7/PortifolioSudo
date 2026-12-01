@@ -13,7 +13,7 @@ export function SectionTitle({
 }) {
   return (
     <div className={cx("mb-10", className)}>
-      <p className="mono mb-3 text-xs tracking-[0.2em] text-gold uppercase">{index}</p>
+      <p className="mono mb-3 text-xs tracking-[0.2em] text-accent uppercase">{index}</p>
       <h2 className="text-3xl sm:text-4xl">{title}</h2>
       {lead ? <p className="mt-3 max-w-2xl text-muted">{lead}</p> : null}
       <div className="hairline mt-6" />
