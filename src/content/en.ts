@@ -418,7 +418,7 @@ export const projectsEn: Project[] = [
     slug: "jogo-historia-computacao",
     title: "Educational game on the History of Computing",
     year: "2026",
-    status: "In development (final thesis)",
+    status: "Final stage — thesis defense",
     client: "Group thesis — Computer Science, UVA",
     summary:
       "A mobile-first 3D web game that teaches teenagers the history of computing through the problems each era had to solve.",
@@ -628,29 +628,6 @@ export const projectsEn: Project[] = [
         body: [
           "An installable web app (PWA) to schedule and track vehicle and driver usage.",
           "Works offline: records stay on the device and sync when the connection comes back.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "app-seguranca-mulheres",
-    title: "Personal safety app for women",
-    year: "2026",
-    status: "In development (final thesis)",
-    client: null,
-    summary:
-      "An emergency button that sends geolocation to a verification centre and records audio and images at the moment of activation.",
-    stack: ["React Native", "Expo", "Supabase", "Geolocation"],
-    featured: false,
-    sections: [
-      {
-        title: "The challenge",
-        body: ["In a moment of risk, the victim has no time to explain where she is or to prove what happened."],
-      },
-      {
-        title: "The solution",
-        body: [
-          "A single tap sends geolocation to a verification centre and starts recording audio and images, creating evidence as the event happens.",
         ],
       },
     ],

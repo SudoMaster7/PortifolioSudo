@@ -89,8 +89,6 @@ O projeto lê `NEXT_PUBLIC_SITE_URL` primeiro; sem ela, usa
 
 - [ ] DNS e variável de ambiente na Vercel (passo a passo acima)
 - [ ] Atualizar os links de portfólio no deusudo.com
-- [ ] Confirmar o WhatsApp atual: o site usa (21) 99587-1999 (o mesmo do
-      deusudo.com); brito.soumente.com usa (21) 98338-8872
 - [ ] Stack do Painel Granjear (repositório `granjear-cadastro` é privado)
 - [ ] Stack do site e do CRM da LG Soluções
 - [ ] Deborah Bolos e Doces: status, link e stack

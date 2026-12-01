@@ -419,7 +419,7 @@ export const projectsPt: Project[] = [
     slug: "jogo-historia-computacao",
     title: "Jogo educativo de História da Computação",
     year: "2026",
-    status: "Em desenvolvimento (TCC)",
+    status: "Fase final — apresentação à banca",
     client: "TCC em grupo — Ciência da Computação, UVA",
     summary:
       "Jogo web 3D, mobile-first, que ensina história da computação a adolescentes por meio dos problemas que cada era precisou resolver.",
@@ -631,31 +631,6 @@ export const projectsPt: Project[] = [
         body: [
           "Aplicativo web instalável (PWA) para agendar e controlar o uso dos veículos e dos motoristas.",
           "Funciona sem internet: os registros ficam no aparelho e sincronizam quando a conexão volta.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "app-seguranca-mulheres",
-    title: "Aplicativo de segurança para mulheres",
-    year: "2026",
-    status: "Em desenvolvimento (TCC)",
-    client: null,
-    summary:
-      "Botão de emergência que envia a geolocalização para uma central de verificação e registra áudio e imagem no momento do acionamento.",
-    stack: ["React Native", "Expo", "Supabase", "Geolocalização"],
-    featured: false,
-    sections: [
-      {
-        title: "O desafio",
-        body: [
-          "Em situação de risco, a vítima não tem tempo de explicar onde está nem de provar o que aconteceu.",
-        ],
-      },
-      {
-        title: "A solução",
-        body: [
-          "Um acionamento único dispara a geolocalização para uma central de verificação e inicia o registro de áudio e imagem, criando evidência no momento do fato.",
         ],
       },
     ],
