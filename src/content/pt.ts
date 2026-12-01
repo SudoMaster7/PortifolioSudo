@@ -126,7 +126,7 @@ export const experiencePt = [
 
 export const educationPt = [
   { course: "Bacharelado em Ciência da Computação", org: "Universidade Veiga de Almeida", period: "Previsão: 2027" },
-  { course: "Gestão Comercial", org: "UNIASSELVI", period: "Em andamento" },
+  { course: "Gestão Comercial", org: "UNIASSELVI", period: "Concluído em 2025" },
   { course: "Técnico em Informática", org: "SESI", period: "Concluído em 2025" },
 ];
 
